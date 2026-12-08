@@ -1,13 +1,13 @@
 # Ex. No: 10 – Packet Tracer: Subnetting Scenario
-# Date: ___________
-________________________________________<br>
+# Date: 08-12-2026
+
 # Objective
 Design, configure, and verify an IPv4 subnetting scheme in Cisco Packet Tracer.<br>
 •	Subnet the 192.168.100.0/24 network into multiple subnets.<br>
 •	Assign subnets to LANs and WAN link.<br>
 •	Configure IP addressing on routers, switches, and PCs.<br>
 •	Verify connectivity using ping and router show commands.<br>
-________________________________________<br>
+
 # Apparatus / Tools Required
 •	Cisco Packet Tracer<br>
 •	2 Routers (R1, R2 – 2911 or equivalent)<br>
@@ -15,10 +15,11 @@ ________________________________________<br>
 •	4 PCs (PC1–PC4)<br>
 •	Copper straight-through cables for LAN links<br>
 •	Serial DCE/DTE cable for WAN link<br>
-________________________________________
+
 # Network Topology Diagram
 (Insert your Packet Tracer screenshot showing R1 ↔ R2 serial link, each router connected to two switches with PCs attached.)<br>
-________________________________________
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/862862a3-04aa-4654-a47f-974cfc8e95d6" />
+
 # Addressing Table
 Device	Interface	IP Address	Subnet Mask	Default Gateway<br>
 R1	G0/0	(1st host of Subnet 0)	(Mask)	N/A<br>
@@ -35,7 +36,7 @@ PC1	NIC	(Last host of Subnet 0)	(Mask)	R1 G0/0<br>
 PC2	NIC	(Last host of Subnet 1)	(Mask)	R1 G0/1<br>
 PC3	NIC	(Last host of Subnet 2)	(Mask)	R2 G0/0<br>
 PC4	NIC	(Last host of Subnet 3)	(Mask)	R2 G0/1<br>
-________________________________________<br>
+
 # Procedure
 # Part 1: Subnet the Assigned Network
 1.	Start with network: 192.168.100.0/24.<br>
@@ -47,7 +48,7 @@ o	Subnet 1 → LAN (R1 G0/1)<br>
 o	Subnet 2 → LAN (R2 G0/0)<br>
 o	Subnet 3 → LAN (R2 G0/1)<br>
 o	Subnet 4 → WAN (R1–R2 Serial link)<br>
-________________________________________<br>
+
 # Part 2: Configure the Devices
 Router R1<br>
 enable<br>
@@ -95,7 +96,7 @@ PCs (PC1–PC4)<br>
 •	NIC IP → Last host of each subnet.<br>
 •	Subnet mask → 255.255.255.224 (LANs), 255.255.255.252 (WAN).<br>
 •	Default gateway → Router interface of subnet.<br>
-________________________________________<br>
+
 # Part 3: Verification & Testing
 •	On Routers:<br>
 o	show ip interface brief<br>
@@ -104,17 +105,21 @@ o	show ip route<br>
 o	Ping default gateway<br>
 o	Ping across LANs (PC1 ↔ PC3)<br>
 o	Ping across WAN (PC2 ↔ PC4)<br>
-________________________________________<br>
+
 # Commands Used (Summary)
 •	Mode/navigation: enable, configure terminal, end<br>
 •	Interface config: interface g0/0, ip address, no shutdown<br>
 •	Show/verify: show ip interface brief, show ip route<br>
 •	Save: copy running-config startup-config<br>
-________________________________________<br>
+
 # Output (Attach Screenshots)
 •	show ip interface brief on R1 and R2<br>
 •	Successful pings PC ↔ PC<br>
-________________________________________<br>
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/b946f2df-d26c-470b-952e-555174b49491" />
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/1bf418cc-f2c6-43f2-96a1-fce4ba0676ca" />
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/7a9d2761-9dce-4fe9-99bf-6dcec9658129" />
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/3c57af04-2a46-45ba-bccb-e0226e1fb696" />
+
 # Result
 The IPv4 subnetting scheme was successfully designed and implemented. Routers, switches, and PCs were configured with correct addressing. Connectivity within LANs and across WAN was verified.
 
